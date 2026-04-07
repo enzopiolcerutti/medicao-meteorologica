@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Histórico de Leituras{% endblock %}
+{% block content %}
+<h2>Histórico de Leituras</h2>
+<p>Total: {{ total }}</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Temp (°C)</th>
+            <th>Umidade (%)</th>
+            <th>Pressão (hPa)</th>
+            <th>Local</th>
+            <th>Timestamp</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for l in leituras %}
+        <tr>
+            <td>{{ l.id }}</td>
+            <td>{{ "%.1f"|format(l.temperatura) }}</td>
+            <td>{{ "%.1f"|format(l.umidade) }}</td>
+            <td>{{ "%.1f"|format(l.pressao) if l.pressao else '—' }}</td>
+            <td>{{ l.localizacao }}</td>
+            <td>{{ l.timestamp }}</td>
+            <td class="actions">
+                <a href="/leituras/{{ l.id }}/editar" class="btn btn-sm">Editar</a>
+                <button class="btn btn-sm" data-id="{{ l.id }}" onclick="deletar(this.dataset.id)">Excluir</button>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7" class="empty-state">Nenhuma leitura encontrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="pagination">
+    {% if pagina > 1 %}
+    <a href="/leituras?pagina={{ pagina - 1 }}" class="btn">Anterior</a>
+    {% endif %}
+    <span>Página {{ pagina }} de {{ total_paginas }}</span>
+    {% if pagina < total_paginas %}
+    <a href="/leituras?pagina={{ pagina + 1 }}" class="btn">Próxima</a>
+    {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    function deletar(id) {
+        id = parseInt(id, 10);
+        if (!confirm('Deseja realmente excluir a leitura #' + id + '?')) return;
+        fetch('/leituras/' + id, { method: 'DELETE' })
+            .then(r => r.json())
+            .then(data => {
+                if (data.status === 'deletado') location.reload();
+            })
+            .catch(e => alert('Erro ao excluir: ' + e));
+    }
+</script>
+{% endblock %}

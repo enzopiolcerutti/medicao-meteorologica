@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Detalhe{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Leitura #{{ leitura.id }}</h1>
+    <a href="/leituras" class="btn">Voltar</a>
+</div>
+<div class="form-card">
+    <div class="detail-row"><strong>ID:</strong> {{ leitura.id }}</div>
+    <div class="detail-row"><strong>Temperatura:</strong> {{ leitura.temperatura }}°C</div>
+    <div class="detail-row"><strong>Umidade:</strong> {{ leitura.umidade }}%</div>
+    <div class="detail-row"><strong>Pressão:</strong> {{ leitura.pressao if leitura.pressao else '—' }} hPa</div>
+    <div class="detail-row"><strong>Localização:</strong> {{ leitura.localizacao }}</div>
+    <div class="detail-row"><strong>Timestamp:</strong> {{ leitura.timestamp }}</div>
+    <div class="form-actions">
+        <a href="/leituras/{{ leitura.id }}/editar" class="btn btn-warning">Editar</a>
+    </div>
+</div>
+{% endblock %}

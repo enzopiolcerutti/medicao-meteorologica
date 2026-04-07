@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Painel Principal{% endblock %}
+{% block content %}
+<h2>Painel Principal</h2>
+
+<table class="table table-stats">
+    <tbody>
+        <tr>
+            <th>Temperatura média</th>
+            <td>{{ "%.1f"|format(stats.temp_media) if stats.temp_media else '—' }} °C</td>
+        </tr>
+        <tr>
+            <th>Umidade média</th>
+            <td>{{ "%.1f"|format(stats.umid_media) if stats.umid_media else '—' }} %</td>
+        </tr>
+        <tr>
+            <th>Pressão média</th>
+            <td>{{ "%.1f"|format(stats.press_media) if stats.press_media else '—' }} hPa</td>
+        </tr>
+        <tr>
+            <th>Total de leituras</th>
+            <td>{{ stats.total or 0 }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="section-header">
+    <h2>Últimas 10 Leituras</h2>
+    <button class="btn btn-sm" onclick="location.reload()">Atualizar</button>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Temperatura (°C)</th>
+            <th>Umidade (%)</th>
+            <th>Pressão (hPa)</th>
+            <th>Local</th>
+            <th>Timestamp</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for l in leituras %}
+        <tr>
+            <td>{{ l.id }}</td>
+            <td>{{ "%.1f"|format(l.temperatura) }}</td>
+            <td>{{ "%.1f"|format(l.umidade) }}</td>
+            <td>{{ "%.1f"|format(l.pressao) if l.pressao else '—' }}</td>
+            <td>{{ l.localizacao }}</td>
+            <td>{{ l.timestamp }}</td>
+            <td><a href="/leituras/{{ l.id }}/editar" class="btn btn-sm">Editar</a></td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7" class="empty-state">Nenhuma leitura encontrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
